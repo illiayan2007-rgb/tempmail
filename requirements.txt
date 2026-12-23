@@ -1,0 +1,9 @@
+# TempMail Desktop
+# Python 3.9+
+pywebview>=5.0
+keyring>=24.0
+windows-toasts>=1.0
+Pillow>=10.0            # make_icon.py — только для генерации иконки
+
+# для сборки exe (build.bat)
+# pyinstaller>=6.0

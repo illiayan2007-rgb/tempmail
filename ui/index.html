@@ -1,0 +1,114 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TempMail</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo" data-ico="mail"></span>Temp<span>Mail</span></div>
+  <select id="source" title="Куда создавать адрес"></select>
+  <input id="prefix" placeholder="имя (пусто = авто)" spellcheck="false">
+  <button id="new" class="primary">+ Новый адрес</button>
+  <div class="spacer"></div>
+  <div id="status" class="status"></div>
+  <button id="settings" title="Подключить свои почты по IMAP"><span data-ico="gear"></span>Почты</button>
+</header>
+
+<main>
+  <section class="pane">
+    <div class="pane-head">Адреса <span id="addr-count" class="dim"></span></div>
+    <ul id="addr-list" class="list"></ul>
+  </section>
+
+  <section class="pane">
+    <div class="pane-head">
+      <span id="inbox-title">Письма</span>
+      <input id="q" placeholder="поиск" spellcheck="false" autocomplete="off">
+    </div>
+    <ul id="msg-list" class="list"></ul>
+  </section>
+
+  <section class="pane reader-pane">
+    <div id="empty" class="empty">
+      <div class="empty-icon" data-ico="mail"></div>
+      <p>Выбери адрес, затем письмо</p>
+    </div>
+    <article id="reader" hidden></article>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-box">
+    <h3>Почтовые аккаунты</h3>
+
+    <div class="modal-actions">
+      <button id="g-login" class="primary">Войти через Google</button>
+    </div>
+    <div id="g-msg" class="form-msg"></div>
+
+    <button id="acc-toggle" class="link">Подключённые ящики</button>
+    <div id="acc-box" hidden>
+      <p class="hint">Ящик-приёмник, куда форвардит твой домен. Письма раскладываются по адресам из заголовков.</p>
+      <div id="acc-list" class="acc-list"></div>
+    </div>
+
+    <button id="g-adv-toggle" class="link">Дополнительно: Client ID и secret</button>
+    <div id="g-adv" class="form" hidden>
+      <p class="hint">Свои ключи OAuth из Google Cloud Console (тип Desktop). Нужны, только если хочешь входить под другим Google-аккаунтом.</p>
+      <label>Client ID
+        <input id="g-id" placeholder="123456-abc.apps.googleusercontent.com" spellcheck="false">
+      </label>
+      <label>Client secret
+        <input id="g-secret" placeholder="GOCSPX-..." spellcheck="false">
+      </label>
+    </div>
+
+    <h4>Добавить IMAP-ящик</h4>
+      <div class="form">
+      <label>Адрес ящика
+        <input id="f-email" placeholder="inbox@мойдомен.ru" spellcheck="false">
+      </label>
+      <label>Пароль / app password
+        <input id="f-pass" type="password" placeholder="хранится в Windows Credential Manager">
+      </label>
+      <label>IMAP-хост
+        <input id="f-host" placeholder="imap.мойдомен.ru" spellcheck="false">
+      </label>
+      <div class="two">
+        <label>Порт <input id="f-port" value="993" spellcheck="false"></label>
+        <label>Папка <input id="f-folder" value="INBOX" spellcheck="false"></label>
+      </div>
+      <label>Домен для адресов
+        <input id="f-domain" placeholder="мойдомен.ru" spellcheck="false">
+      </label>
+      <label>Режим
+        <select id="f-mode">
+          <option value="catchall">Catch-all — любой адрес домена</option>
+          <option value="plus">Plus-alias — base+tag на одном ящике</option>
+        </select>
+      </label>
+      <label>Автоудаление временных адресов
+        <span class="inline">
+          через <input id="f-ttl" type="number" min="0" max="720" step="1" value="0"> ч
+          <span class="dim">0 — не удалять (свои домены всегда остаются)</span>
+        </span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button id="f-test">Проверить</button>
+      <button id="f-save" class="primary">Сохранить</button>
+      <button id="f-cancel">Закрыть</button>
+    </div>
+    <div id="f-msg" class="form-msg"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

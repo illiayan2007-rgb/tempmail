@@ -1,0 +1,21 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# сборка
+build/
+dist/
+*.spec
+TempMail.exe
+
+# локальная база: токены, адреса, письма
+data/data.db
+data/data.db-shm
+data/data.db-wal
+
+# мусор
+*.log
+Thumbs.db
+desktop.ini
